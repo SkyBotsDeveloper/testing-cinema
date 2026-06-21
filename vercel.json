@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "_next/static/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "css/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "js/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "images/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "fonts/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "\/_next\/(.*)",
+      "dest": "/server.js"
+    },
+    {
+      "src": "\\\/(css|js|images|_next|fonts)\\\/(.*)",
+      "dest": "\\/$1\\/$2"
+    },
+    {
+      "src": "\\/(movie|tv|providers|discover|anime|ai|music|watch)(.*)",
+      "dest": "/server.js"
+    },
+    {
+      "src": "\\/embed\\/(.*)",
+      "dest": "/server.js"
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "/server.js"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: cinemaos-proxy
+    env: node
+    plan: starter
+    autoDeploy: true
+    git:
+      repo: https://github.com/your/repo
+      branch: main
+    buildCommand: "npm ci && npm run build"
+    startCommand: "node server.js"
